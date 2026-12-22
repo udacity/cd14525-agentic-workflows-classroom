@@ -74,7 +74,8 @@ def llm_agent(user: FitnessUser) -> Dict:
 
     try:
         response = client.chat.completions.create(
-            model="gpt-4.1-mini",
+            model="gpt-6-luna",
+            reasoning_effort="none",
             messages=[
                 {"role": "system", "content": "You are a certified fitness trainer."},
                 {"role": "user", "content": prompt}

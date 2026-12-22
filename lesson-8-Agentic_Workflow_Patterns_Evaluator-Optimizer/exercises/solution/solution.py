@@ -57,7 +57,8 @@ class RecipeCreatorAgent:
             print("\n🔄 Generating revised recipe based on feedback...")
 
         response = client.chat.completions.create(
-            model="gpt-4.1-mini",
+            model="gpt-6-luna",
+            reasoning_effort="none",
             messages=[
                 {"role": "system", "content": system_message},
                 {"role": "user", "content": user_prompt}
@@ -99,7 +100,8 @@ class NutritionEvaluatorAgent:
         the recipe to meet those requirements while maintaining the integrity of the dish."""
 
         response = client.chat.completions.create(
-            model="gpt-4.1-mini",
+            model="gpt-6-luna",
+            reasoning_effort="none",
             messages=[
                 {"role": "system", "content": system_message},
                 {"role": "user", "content": user_prompt}

@@ -93,7 +93,8 @@ class LLMAgent:
         try:
             # Make API call to OpenAI
             response = client.chat.completions.create(
-                model="gpt-4.1-mini",
+                model="gpt-6-luna",
+                reasoning_effort="none",
                 messages=[
                     {"role": "system", "content": "You are a workflow management expert that helps decide the best strategy for handling tasks."},
                     {"role": "user", "content": prompt}

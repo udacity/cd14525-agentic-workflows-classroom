@@ -42,12 +42,13 @@ def openai_generate_response(query):
 
     try:
         response = client.chat.completions.create(
-            model="gpt-4.1-mini",
+            model="gpt-6-luna",
+            reasoning_effort="none",
             messages=[
                 {"role": "system", "content": "You are a helpful assistant."},
                 {"role": "user", "content": query}
             ],
-            max_tokens=150
+            max_completion_tokens=150
         )
         return response.choices[0].message.content
     except Exception as e:
