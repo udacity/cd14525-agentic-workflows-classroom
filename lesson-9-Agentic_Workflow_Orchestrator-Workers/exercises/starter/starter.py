@@ -12,10 +12,11 @@ client = OpenAI(
 
 # === Utility Functions ===
 
-def llm_call(prompt: str, model: str = "gpt-4.1-mini") -> str:
+def llm_call(prompt: str, model: str = "gpt-6-luna") -> str:
     """Basic LLM call wrapper."""
     response = client.chat.completions.create(
         model=model,
+        reasoning_effort="none",
         messages=[
             {"role": "system", "content": "You are a helpful assistant."},
             {"role": "user", "content": prompt}

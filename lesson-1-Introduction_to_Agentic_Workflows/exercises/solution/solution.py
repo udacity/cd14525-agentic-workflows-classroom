@@ -15,7 +15,6 @@ load_dotenv()
 
 # Define the parameters for the agent
 openai_api_key = os.getenv("OPENAI_API_KEY")
-print(openai_api_key)
 
 # Initialize the OpenAI client if key is available
 client = OpenAI(
@@ -71,12 +70,13 @@ def get_llm_answer(question):
         prompt = f"Please answer this question about program management: {question}"
         
         response = client.chat.completions.create(
-            model="gpt-4.1-mini",
+            model="gpt-6-luna",
+            reasoning_effort="none",
             messages=[
                 {"role": "system", "content": "You are a program management expert. Provide concise, accurate answers to questions about program management concepts, methodologies, and best practices."},
                 {"role": "user", "content": prompt}
             ],
-            max_tokens=150
+            max_completion_tokens=150
         )
         return response.choices[0].message.content
     

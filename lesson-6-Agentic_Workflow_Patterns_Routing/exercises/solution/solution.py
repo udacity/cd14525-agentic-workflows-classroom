@@ -9,10 +9,11 @@ client = OpenAI(
     api_key=os.getenv("OPENAI_API_KEY"))
 
 # --- Helper Function for API Calls ---
-def call_openai(system_prompt, user_prompt, model="gpt-4.1-mini"):
+def call_openai(system_prompt, user_prompt, model="gpt-6-luna"):
     """Simple wrapper for OpenAI API calls."""
     response = client.chat.completions.create(
         model=model,
+        reasoning_effort="none",
         messages=[
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt}
